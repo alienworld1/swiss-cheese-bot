@@ -9,7 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(chess
   src/main.cpp
-  src/bitboard.cpp
+  src/board/bitboard.cpp
 )
 
 target_compile_options(chess PRIVATE

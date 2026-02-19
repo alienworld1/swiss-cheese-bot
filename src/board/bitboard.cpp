@@ -1,4 +1,4 @@
-#include "../include/bitboard.h"
+#include "../../include/board/bitboard.h"
 
 #include <iostream>
 
