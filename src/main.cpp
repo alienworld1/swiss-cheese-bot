@@ -1,21 +1,11 @@
-#include "../include/board/bitboard.h"
-#include <iostream>
+#include "../include/board/state.h"
 
 int main() {
-    Bitboard::Bitboard board{0};
-    Bitboard::setBit(board, 28); // Set A1
+  Board::State::GameState state{};
+  Board::State::parseFEN(
+      "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      state);
+  Board::State::printBoard(state);
 
-    Bitboard::setBit(board, 63);
-    Bitboard::setBit(board, 0);
-    Bitboard::clearBit(board, 28);
-
-    Bitboard::printBitboard(board);
-
-    if (Bitboard::getBit(board, 63)) {
-        std::cout << "H8 is set\n";
-    } else {
-        std::cout << "H8 is not set\n";
-    }
-
-    return 0;
+  return 0;
 }
