@@ -1,5 +1,6 @@
 #include "../include/board/bitboard.h"
 #include "../include/board/state.h"
+#include "../include/board/utils.h"
 
 #include <iostream>
 

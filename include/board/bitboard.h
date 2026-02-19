@@ -11,11 +11,11 @@ constexpr inline bool getBit(Bitboard board, Square square) {
   return (board >> square) & 1ULL;
 }
 
-constexpr inline void setBit(Bitboard &board, Square square) {
+inline void setBit(Bitboard &board, Square square) {
   board |= (1ULL << square);
 }
 
-constexpr inline void clearBit(Bitboard &board, Square square) {
+inline void clearBit(Bitboard &board, Square square) {
   board &= ~(1ULL << square);
 }
 

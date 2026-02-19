@@ -11,6 +11,7 @@ add_executable(chess
   src/main.cpp
   src/board/bitboard.cpp
   src/board/state.cpp
+  src/board/utils.cpp
 )
 
 target_compile_options(chess PRIVATE
