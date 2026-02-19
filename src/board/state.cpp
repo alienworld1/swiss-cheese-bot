@@ -19,13 +19,13 @@ void Board::State::clearBoard(GameState &state) {
 void Board::State::parseFEN(std::string_view fen, GameState &state) {
   clearBoard(state);
 
-  std::size_t position{0};
+  std::size_t position{56}; // Start from a8 - fen lists ranks from 8 to 1
   std::size_t fenIndex{0};
 
   for (; fenIndex < fen.size() && fen[fenIndex] != ' '; ++fenIndex) {
     char c = fen[fenIndex];
     if (c == '/') {
-      continue; // Move to next rank
+      position -= 16; // Move down one rank
     } else if (std::isdigit(c)) {
       position += c - '0'; // Skip empty squares
     } else {
