@@ -1,18 +1,25 @@
 #include "../include/board/bitboard.h"
-#include "../include/board/state.h"
 #include "../include/board/utils.h"
 
-#include <iostream>
+#include <print>
 
 int main() {
-  Board::State::GameState state{};
-  Board::State::parseFEN(
-      "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
-      state);
-  Board::State::printBoard(state);
+  Board::initializeKingKnightPawnAttackMasks();
 
-  std::cout << "all pieces bitboard\n";
-  Bitboard::printBitboard(state.occupiedSquares);
+  Bitboard::printBitboard(Board::pawnAttacks[Board::State::White][0]);
+  std::println();
+
+  Bitboard::printBitboard(Board::pawnAttacks[Board::State::White][7]);
+  std::println();
+
+  Bitboard::printBitboard(Board::knightAttacks[24]); // Knight on a4
+  std::println();
+
+  Bitboard::printBitboard(Board::kingAttacks[27]); // King on d4
+  std::println();
+
+  Bitboard::printBitboard(Board::kingAttacks[31]); // King on h4
+  std::println();
 
   return 0;
 }

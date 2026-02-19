@@ -63,3 +63,12 @@ constexpr Bitboard::Bitboard Board::maskKingAttacks(Bitboard::Square square) {
 
   return attacks;
 }
+
+void Board::initializeKingKnightPawnAttackMasks() {
+  for (int square = 0; square < 64; ++square) {
+    pawnAttacks[0][square] = maskPawnAttacks(State::Side::White, square);
+    pawnAttacks[1][square] = maskPawnAttacks(State::Side::Black, square);
+    knightAttacks[square] = maskKnightAttacks(square);
+    kingAttacks[square] = maskKingAttacks(square);
+  }
+}
