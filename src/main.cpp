@@ -20,17 +20,23 @@ Bitboard map
 int main() {
   Board::initializeKingKnightPawnAttackMasks();
 
-  Bitboard::printBitboard(Board::maskBishopAttacks(27));
-  std::println();
+  Bitboard::Bitboard board{0};
+  Bitboard::setBit(board, 0);  // a1
+  Bitboard::setBit(board, 9);  // b2
+  Bitboard::setBit(board, 18); // c3
 
-  Bitboard::printBitboard(Board::maskRookAttacks(0));
-  std::println();
+  std::println("{}", Bitboard::countBits(board));
+  std::println("{}", Bitboard::countBits(0xffff000000000000ULL));
 
-  Bitboard::Bitboard blocker{0};
-  Bitboard::setBit(blocker, 51);
-  Bitboard::setBit(blocker, 25);
-  Bitboard::printBitboard(Board::maskRookAttacksOnTheFly(27, blocker));
-  std::println();
+  Bitboard::Bitboard board2{0};
+  Bitboard::setBit(board2, 27); // d4
+  Bitboard::setBit(board2, 28); // e4
+
+  for (int i = 0; i < 4; ++i) {
+    Bitboard::Bitboard occupancy{Board::setOccupancy(i, 2, board2)};
+    Bitboard::printBitboard(occupancy);
+    std::println();
+  }
 
   return 0;
 }

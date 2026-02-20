@@ -18,6 +18,15 @@ Bitboard::Bitboard maskRookAttacksOnTheFly(Bitboard::Square square,
 Bitboard::Bitboard maskBishopAttacksOnTheFly(Bitboard::Square square,
                                              Bitboard::Bitboard blockers);
 
+// magic bitboard related
+namespace {
+constexpr inline int getLSBIndex(Bitboard::Bitboard attackMask) {
+  return __builtin_ctzll(attackMask);
+}
+} // namespace
+
+Bitboard::Bitboard setOccupancy(int index, int bitsInMask,
+                                Bitboard::Bitboard attackMask);
 // masks to preinitialize via utils
 // don't want to compute these on the fly every time
 inline std::array<std::array<Bitboard::Bitboard, 64>, 2> pawnAttacks{};

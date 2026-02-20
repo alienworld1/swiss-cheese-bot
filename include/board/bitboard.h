@@ -19,6 +19,10 @@ inline void clearBit(Bitboard &board, Square square) {
   board &= ~(1ULL << square);
 }
 
+constexpr inline int countBits(Bitboard board) {
+  return __builtin_popcountll(board);
+}
+
 void printBitboard(Bitboard board);
 } // namespace Bitboard
 

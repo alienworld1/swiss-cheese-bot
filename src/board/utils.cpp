@@ -189,3 +189,19 @@ void Board::initializeKingKnightPawnAttackMasks() {
     // Initialize rook and bishop attack masks
   }
 }
+
+Bitboard::Bitboard Board::setOccupancy(int index, int bitsInMask,
+                                       Bitboard::Bitboard attackMask) {
+  Bitboard::Bitboard occupancy{0};
+
+  for (int i = 0; i < bitsInMask; ++i) {
+    int square = getLSBIndex(attackMask);
+    Bitboard::clearBit(attackMask, square);
+
+    if (index & (1 << i)) {
+      occupancy |= (1ULL << square);
+    }
+  }
+
+  return occupancy;
+}
