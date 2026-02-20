@@ -1,5 +1,7 @@
 #include "../../include/board/utils.h"
 
+#include <cmath>
+
 constexpr Bitboard::Bitboard Board::maskPawnAttacks(State::Side side,
                                                     Bitboard::Square square) {
   Bitboard::Bitboard attacks{0};
@@ -64,11 +66,126 @@ constexpr Bitboard::Bitboard Board::maskKingAttacks(Bitboard::Square square) {
   return attacks;
 }
 
+Bitboard::Bitboard Board::maskRookAttacks(Bitboard::Square square) {
+  Bitboard::Bitboard attacks{0};
+  int rank{square / 8};
+  int file{square % 8};
+
+  // ignore the edge squares
+  for (int r = 1; r < 7; ++r) {
+    if (r != rank) {
+      attacks |= (1ULL << (r * 8 + file));
+    }
+  }
+  for (int f = 1; f < 7; ++f) {
+    if (f != file) {
+      attacks |= (1ULL << (rank * 8 + f));
+    }
+  }
+
+  return attacks;
+}
+
+Bitboard::Bitboard Board::maskBishopAttacks(Bitboard::Square square) {
+  Bitboard::Bitboard attacks{0};
+  int rank{square / 8};
+  int file{square % 8};
+
+  // ignore the edge squares
+  for (int r = 1; r < 7; ++r) {
+    for (int f = 1; f < 7; ++f) {
+      if (r != rank && f != file && std::abs(r - rank) == std::abs(f - file)) {
+        attacks |= (1ULL << (r * 8 + f));
+      }
+    }
+  }
+
+  return attacks;
+}
+
+Bitboard::Bitboard Board::maskRookAttacksOnTheFly(Bitboard::Square square,
+                                                  Bitboard::Bitboard blockers) {
+  Bitboard::Bitboard attacks{0};
+  int rank{square / 8};
+  int file{square % 8};
+
+  // up
+  for (int r = rank + 1; r < 8; ++r) {
+    attacks |= (1ULL << (r * 8 + file));
+    if (blockers & (1ULL << (r * 8 + file))) {
+      break;
+    }
+  }
+  // down
+  for (int r = rank - 1; r >= 0; --r) {
+    attacks |= (1ULL << (r * 8 + file));
+    if (blockers & (1ULL << (r * 8 + file))) {
+      break;
+    }
+  }
+  // right
+  for (int f = file + 1; f < 8; ++f) {
+    attacks |= (1ULL << (rank * 8 + f));
+    if (blockers & (1ULL << (rank * 8 + f))) {
+      break;
+    }
+  }
+  // left
+  for (int f = file - 1; f >= 0; --f) {
+    attacks |= (1ULL << (rank * 8 + f));
+    if (blockers & (1ULL << (rank * 8 + f))) {
+      break;
+    }
+  }
+
+  return attacks;
+}
+
+Bitboard::Bitboard
+Board::maskBishopAttacksOnTheFly(Bitboard::Square square,
+                                 Bitboard::Bitboard blockers) {
+  Bitboard::Bitboard attacks{0};
+  int rank{square / 8};
+  int file{square % 8};
+
+  // up-right
+  for (int r = rank + 1, f = file + 1; r < 8 && f < 8; ++r, ++f) {
+    attacks |= (1ULL << (r * 8 + f));
+    if (blockers & (1ULL << (r * 8 + f))) {
+      break;
+    }
+  }
+  // up-left
+  for (int r = rank + 1, f = file - 1; r < 8 && f >= 0; ++r, --f) {
+    attacks |= (1ULL << (r * 8 + f));
+    if (blockers & (1ULL << (r * 8 + f))) {
+      break;
+    }
+  }
+  // down-right
+  for (int r = rank - 1, f = file + 1; r >= 0 && f < 8; --r, ++f) {
+    attacks |= (1ULL << (r * 8 + f));
+    if (blockers & (1ULL << (r * 8 + f))) {
+      break;
+    }
+  }
+  // down-left
+  for (int r = rank - 1, f = file - 1; r >= 0 && f >= 0; --r, --f) {
+    attacks |= (1ULL << (r * 8 + f));
+    if (blockers & (1ULL << (r * 8 + f))) {
+      break;
+    }
+  }
+
+  return attacks;
+}
+
 void Board::initializeKingKnightPawnAttackMasks() {
   for (int square = 0; square < 64; ++square) {
     pawnAttacks[0][square] = maskPawnAttacks(State::Side::White, square);
     pawnAttacks[1][square] = maskPawnAttacks(State::Side::Black, square);
     knightAttacks[square] = maskKnightAttacks(square);
     kingAttacks[square] = maskKingAttacks(square);
+    // Initialize rook and bishop attack masks
   }
 }

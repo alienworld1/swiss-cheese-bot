@@ -10,6 +10,14 @@ constexpr Bitboard::Bitboard maskPawnAttacks(State::Side side,
 constexpr Bitboard::Bitboard maskKnightAttacks(Bitboard::Square square);
 constexpr Bitboard::Bitboard maskKingAttacks(Bitboard::Square square);
 
+Bitboard::Bitboard maskRookAttacks(Bitboard::Square square);
+Bitboard::Bitboard maskBishopAttacks(Bitboard::Square square);
+
+Bitboard::Bitboard maskRookAttacksOnTheFly(Bitboard::Square square,
+                                           Bitboard::Bitboard blockers);
+Bitboard::Bitboard maskBishopAttacksOnTheFly(Bitboard::Square square,
+                                             Bitboard::Bitboard blockers);
+
 // masks to preinitialize via utils
 // don't want to compute these on the fly every time
 inline std::array<std::array<Bitboard::Bitboard, 64>, 2> pawnAttacks{};
