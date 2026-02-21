@@ -1,4 +1,5 @@
 #include "../include/board/bitboard.h"
+#include "../include/board/global.h"
 #include "../include/board/utils.h"
 
 #include <print>
@@ -18,7 +19,7 @@ Bitboard map
 */
 
 int main() {
-  Board::initializeKingKnightPawnAttackMasks();
+  Board::GlobalMasks::initializeKingKnightPawnAttackMasks();
 
   Bitboard::Bitboard board{0};
   Bitboard::setBit(board, 0);  // a1

@@ -2,8 +2,8 @@
 
 #include <cmath>
 
-constexpr Bitboard::Bitboard Board::maskPawnAttacks(State::Side side,
-                                                    Bitboard::Square square) {
+Bitboard::Bitboard Board::maskPawnAttacks(State::Side side,
+                                          Bitboard::Square square) {
   Bitboard::Bitboard attacks{0};
   int rank{square / 8};
   int file{square % 8};
@@ -27,7 +27,7 @@ constexpr Bitboard::Bitboard Board::maskPawnAttacks(State::Side side,
   return attacks;
 }
 
-constexpr Bitboard::Bitboard Board::maskKnightAttacks(Bitboard::Square square) {
+Bitboard::Bitboard Board::maskKnightAttacks(Bitboard::Square square) {
   Bitboard::Bitboard attacks{0};
   int rank{square / 8};
   int file{square % 8};
@@ -46,7 +46,7 @@ constexpr Bitboard::Bitboard Board::maskKnightAttacks(Bitboard::Square square) {
   return attacks;
 }
 
-constexpr Bitboard::Bitboard Board::maskKingAttacks(Bitboard::Square square) {
+Bitboard::Bitboard Board::maskKingAttacks(Bitboard::Square square) {
   Bitboard::Bitboard attacks{0};
   int rank{square / 8};
   int file{square % 8};
@@ -178,16 +178,6 @@ Board::maskBishopAttacksOnTheFly(Bitboard::Square square,
   }
 
   return attacks;
-}
-
-void Board::initializeKingKnightPawnAttackMasks() {
-  for (int square = 0; square < 64; ++square) {
-    pawnAttacks[0][square] = maskPawnAttacks(State::Side::White, square);
-    pawnAttacks[1][square] = maskPawnAttacks(State::Side::Black, square);
-    knightAttacks[square] = maskKnightAttacks(square);
-    kingAttacks[square] = maskKingAttacks(square);
-    // Initialize rook and bishop attack masks
-  }
 }
 
 Bitboard::Bitboard Board::setOccupancy(int index, int bitsInMask,
