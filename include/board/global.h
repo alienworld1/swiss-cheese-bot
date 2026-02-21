@@ -11,7 +11,12 @@ extern std::array<std::array<Bitboard::Bitboard, 64>, 2> pawnAttacks;
 extern std::array<Bitboard::Bitboard, 64> knightAttacks;
 extern std::array<Bitboard::Bitboard, 64> kingAttacks;
 
+// sliding attacks - these will be used for magic bitboards
+extern std::array<std::array<Bitboard::Bitboard, 4096>, 12> rookAttacks;
+extern std::array<std::array<Bitboard::Bitboard, 512>, 12> bishopAttacks;
+
 void initializeKingKnightPawnAttackMasks();
+void initializeMagicBitboards();
 
 } // namespace Board::GlobalMasks
 
