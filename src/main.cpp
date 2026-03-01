@@ -21,10 +21,9 @@ int main() {
   Board::GlobalMasks::initializeKingKnightPawnAttackMasks();
   Board::GlobalMasks::initializeMagicBitboards();
 
-  // speed test
+  // speed test - i see a range of 9-16 ms
   auto start{std::chrono::steady_clock::now()};
   for (int i = 0; i < 1000000; ++i) {
-    std::println("Iteration: {}", i);
     Board::GlobalMasks::getRookAttacks(36, 0x0000001001000000);
   }
   auto end{std::chrono::steady_clock::now()};
@@ -34,6 +33,22 @@ int main() {
   std::println(
       "Time taken for 1 million rook and bishop attack calculations: {} ms",
       duration);
+
+  // occupancy test
+  Bitboard::Bitboard occupancy{0};
+  Bitboard::setBit(occupancy, 51); // d7
+  Bitboard::setBit(occupancy, 25); // b4
+  Bitboard::Bitboard rookAttacks{
+      Board::GlobalMasks::getRookAttacks(27, occupancy)};
+  Bitboard::printBitboard(rookAttacks);
+
+  // test bishop attacks
+  occupancy = 0;
+  Bitboard::setBit(occupancy, 54); // g7
+
+  Bitboard::Bitboard bishopAttacks{
+      Board::GlobalMasks::getBishopAttacks(27, occupancy)};
+  Bitboard::printBitboard(bishopAttacks);
 
   return 0;
 }

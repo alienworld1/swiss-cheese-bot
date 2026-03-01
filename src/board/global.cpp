@@ -62,9 +62,9 @@ std::array<std::array<Bitboard::Bitboard, 64>, 2>
     Board::GlobalMasks::pawnAttacks{};
 std::array<Bitboard::Bitboard, 64> Board::GlobalMasks::knightAttacks{};
 std::array<Bitboard::Bitboard, 64> Board::GlobalMasks::kingAttacks{};
-std::array<std::array<Bitboard::Bitboard, 4096>, 12>
+std::array<std::array<Bitboard::Bitboard, 4096>, 64>
     Board::GlobalMasks::rookAttacks{};
-std::array<std::array<Bitboard::Bitboard, 512>, 12>
+std::array<std::array<Bitboard::Bitboard, 512>, 64>
     Board::GlobalMasks::bishopAttacks{};
 
 void Board::GlobalMasks::initializeKingKnightPawnAttackMasks() {
@@ -122,4 +122,13 @@ Board::GlobalMasks::getRookAttacks(Bitboard::Square square,
   occupancy *= rookmagics[square];
   occupancy >>= (64 - rookRelevantBits);
   return rookAttacks[square][occupancy];
+}
+
+Bitboard::Bitboard
+Board::GlobalMasks::getBishopAttacks(Bitboard::Square square,
+                                     Bitboard::Bitboard occupancy) {
+  occupancy &= Board::maskBishopAttacks(square);
+  occupancy *= bishopmagics[square];
+  occupancy >>= (64 - bishopRelevantBits);
+  return bishopAttacks[square][occupancy];
 }
