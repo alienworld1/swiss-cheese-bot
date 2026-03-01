@@ -18,6 +18,11 @@ extern std::array<std::array<Bitboard::Bitboard, 512>, 12> bishopAttacks;
 void initializeKingKnightPawnAttackMasks();
 void initializeMagicBitboards();
 
+Bitboard::Bitboard getRookAttacks(Bitboard::Square square,
+                                  Bitboard::Bitboard occupancy);
+Bitboard::Bitboard getBishopAttacks(Bitboard::Square square,
+                                    Bitboard::Bitboard occupancy);
+
 } // namespace Board::GlobalMasks
 
 #endif // !GLOBAL_H

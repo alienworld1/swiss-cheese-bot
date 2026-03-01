@@ -2,6 +2,7 @@
 #include "../../include/board/bitboard.h"
 #include "../../include/board/utils.h"
 #include <cstdint>
+#include <print>
 
 // precomputed magic numbers
 // taken from
@@ -70,6 +71,7 @@ void Board::GlobalMasks::initializeKingKnightPawnAttackMasks() {
   for (int square = 0; square < 64; ++square) {
     pawnAttacks[0][square] = Board::maskPawnAttacks(State::Side::White, square);
     pawnAttacks[1][square] = Board::maskPawnAttacks(State::Side::Black, square);
+
     knightAttacks[square] = Board::maskKnightAttacks(square);
     kingAttacks[square] = Board::maskKingAttacks(square);
   }
@@ -77,24 +79,47 @@ void Board::GlobalMasks::initializeKingKnightPawnAttackMasks() {
 
 void Board::GlobalMasks::initializeMagicBitboards() {
   for (Bitboard::Square square = 0; square < 64; ++square) {
-    // Initialize rook attacks
-    for (int index = 0; index < (1 << rookRelevantBits); ++index) {
-      Bitboard::Bitboard occupancy = Board::setOccupancy(
-          index, rookRelevantBits, Board::maskRookAttacks(square));
-      int magicIndex =
-          (occupancy * rookmagics[square]) >> (64 - rookRelevantBits);
-      rookAttacks[square][magicIndex] =
-          Board::maskRookAttacksOnTheFly(square, occupancy);
+    // rooks
+    Bitboard::Bitboard rookMask{Board::maskRookAttacks(square)};
+    int maskBits{Bitboard::countBits(rookMask)};
+    int variations{1 << maskBits};
+    for (int index = 0; index < variations; ++index) {
+      Bitboard::Bitboard occupancy{
+          Board::setOccupancy(index, maskBits, rookMask)};
+      Bitboard::Bitboard rookAttack{
+          Board::maskRookAttacksOnTheFly(square, occupancy)};
+      int magicIndex{static_cast<int>((occupancy * rookmagics[square]) >>
+                                      (64 - rookRelevantBits))};
+      if (magicIndex >= 4096) {
+        std::println(
+            "Error: magic index out of bounds for rook on square {}: {}",
+            square, magicIndex);
+      }
+      rookAttacks[square][magicIndex] = rookAttack;
     }
 
-    // Initialize bishop attacks
-    for (int index = 0; index < (1 << bishopRelevantBits); ++index) {
-      Bitboard::Bitboard occupancy = Board::setOccupancy(
-          index, bishopRelevantBits, Board::maskBishopAttacks(square));
-      int magicIndex =
-          (occupancy * bishopmagics[square]) >> (64 - bishopRelevantBits);
-      bishopAttacks[square][magicIndex] =
-          Board::maskBishopAttacksOnTheFly(square, occupancy);
+    // bishops
+    Bitboard::Bitboard bishopMask{Board::maskBishopAttacks(square)};
+    maskBits = Bitboard::countBits(bishopMask);
+    variations = 1 << maskBits;
+    for (int index = 0; index < variations; ++index) {
+      Bitboard::Bitboard occupancy{
+          Board::setOccupancy(index, maskBits, bishopMask)};
+      Bitboard::Bitboard bishopAttack{
+          Board::maskBishopAttacksOnTheFly(square, occupancy)};
+      int magicIndex{static_cast<int>((occupancy * bishopmagics[square]) >>
+                                      (64 - bishopRelevantBits))};
+      bishopAttacks[square][magicIndex] = bishopAttack;
     }
   }
+}
+
+Bitboard::Bitboard
+Board::GlobalMasks::getRookAttacks(Bitboard::Square square,
+                                   Bitboard::Bitboard occupancy) {
+
+  occupancy &= Board::maskRookAttacks(square);
+  occupancy *= rookmagics[square];
+  occupancy >>= (64 - rookRelevantBits);
+  return rookAttacks[square][occupancy];
 }

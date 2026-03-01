@@ -1,7 +1,6 @@
-#include "../include/board/bitboard.h"
 #include "../include/board/global.h"
-#include "../include/board/utils.h"
 
+#include <chrono>
 #include <print>
 
 /*
@@ -20,24 +19,21 @@ Bitboard map
 
 int main() {
   Board::GlobalMasks::initializeKingKnightPawnAttackMasks();
+  Board::GlobalMasks::initializeMagicBitboards();
 
-  Bitboard::Bitboard board{0};
-  Bitboard::setBit(board, 0);  // a1
-  Bitboard::setBit(board, 9);  // b2
-  Bitboard::setBit(board, 18); // c3
-
-  std::println("{}", Bitboard::countBits(board));
-  std::println("{}", Bitboard::countBits(0xffff000000000000ULL));
-
-  Bitboard::Bitboard board2{0};
-  Bitboard::setBit(board2, 27); // d4
-  Bitboard::setBit(board2, 28); // e4
-
-  for (int i = 0; i < 4; ++i) {
-    Bitboard::Bitboard occupancy{Board::setOccupancy(i, 2, board2)};
-    Bitboard::printBitboard(occupancy);
-    std::println();
+  // speed test
+  auto start{std::chrono::steady_clock::now()};
+  for (int i = 0; i < 1000000; ++i) {
+    std::println("Iteration: {}", i);
+    Board::GlobalMasks::getRookAttacks(36, 0x0000001001000000);
   }
+  auto end{std::chrono::steady_clock::now()};
+  auto duration{
+      std::chrono::duration_cast<std::chrono::milliseconds>(end - start)
+          .count()};
+  std::println(
+      "Time taken for 1 million rook and bishop attack calculations: {} ms",
+      duration);
 
   return 0;
 }
