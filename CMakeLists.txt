@@ -13,6 +13,7 @@ add_executable(chess
   src/board/state.cpp
   src/board/utils.cpp
   src/board/global.cpp
+  src/engine/engine.cpp
 )
 
 target_compile_options(chess PRIVATE

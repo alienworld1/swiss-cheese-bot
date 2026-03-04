@@ -18,11 +18,9 @@ Bitboard::Bitboard maskBishopAttacksOnTheFly(Bitboard::Square square,
                                              Bitboard::Bitboard blockers);
 
 // magic bitboard related
-namespace {
 constexpr inline int getLSBIndex(Bitboard::Bitboard attackMask) {
   return __builtin_ctzll(attackMask);
 }
-} // namespace
 
 Bitboard::Bitboard setOccupancy(int index, int bitsInMask,
                                 Bitboard::Bitboard attackMask);
