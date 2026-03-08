@@ -1,4 +1,6 @@
 #include "../include/board/global.h"
+#include "../include/board/state.h"
+#include "../include/engine/engine.h"
 
 #include <chrono>
 #include <print>
@@ -21,34 +23,29 @@ int main() {
   Board::GlobalMasks::initializeKingKnightPawnAttackMasks();
   Board::GlobalMasks::initializeMagicBitboards();
 
-  // speed test - i see a range of 9-16 ms
-  auto start{std::chrono::steady_clock::now()};
-  for (int i = 0; i < 1000000; ++i) {
-    Board::GlobalMasks::getRookAttacks(36, 0x0000001001000000);
-  }
-  auto end{std::chrono::steady_clock::now()};
-  auto duration{
-      std::chrono::duration_cast<std::chrono::milliseconds>(end - start)
-          .count()};
-  std::println(
-      "Time taken for 1 million rook and bishop attack calculations: {} ms",
-      duration);
+  // starting position fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq
+  // - 0 1"
 
-  // occupancy test
-  Bitboard::Bitboard occupancy{0};
-  Bitboard::setBit(occupancy, 51); // d7
-  Bitboard::setBit(occupancy, 25); // b4
-  Bitboard::Bitboard rookAttacks{
-      Board::GlobalMasks::getRookAttacks(27, occupancy)};
-  Bitboard::printBitboard(rookAttacks);
+  Board::State::GameState state{};
+  Board::State::parseFEN(
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", state);
+  Board::State::printBoard(state);
 
-  // test bishop attacks
-  occupancy = 0;
-  Bitboard::setBit(occupancy, 54); // g7
+  Move::MoveList moveList{};
+  Engine::generateMoves(state, moveList);
 
-  Bitboard::Bitboard bishopAttacks{
-      Board::GlobalMasks::getBishopAttacks(27, occupancy)};
-  Bitboard::printBitboard(bishopAttacks);
+  // 20 moves in the starting position
+  std::println("Generated {} moves", moveList.count);
+  std::println();
 
+  // now the tricky position
+  Board::State::parseFEN(
+      "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      state);
+  Board::State::printBoard(state);
+
+  moveList.count = 0;
+  Engine::generateMoves(state, moveList);
+  std::println("Generated {} moves", moveList.count);
   return 0;
 }

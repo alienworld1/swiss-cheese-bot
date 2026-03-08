@@ -41,6 +41,12 @@ constexpr bool isCastling(Move move) { return (move >> 19) & 1; }
 struct MoveList {
   std::array<Move, maxMoveListSize> moves;
   int count{0};
+
+  void addMove(Move move) {
+    if (count < maxMoveListSize) {
+      moves[count++] = move;
+    }
+  }
 };
 
 } // namespace Move
